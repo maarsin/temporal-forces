@@ -156,9 +156,9 @@ section p.pageNote{margin:0 0 12px;font-size:clamp(13px,.74em,17px);align-self:s
 article img{height:auto}button,select,summary{touch-action:manipulation}
 @media screen{
  #detail{
-  --inset:clamp(10px,1.3vw,15px);
+  --inset:clamp(14px,calc(1.3vw + 4px),19px);
   --controls:147px;
-  zoom:1;padding:var(--inset);padding-bottom:calc(var(--inset) + 8px);
+  zoom:1;padding:var(--inset);
   max-width:94vw;max-height:96dvh;
   width:clamp(260px,calc((96dvh - var(--controls))*330/460 + 2*var(--inset) + 2px),510px)
  }
