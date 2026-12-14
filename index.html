@@ -153,18 +153,12 @@ section p.pageNote{margin:0 0 12px;font-size:clamp(13px,.74em,17px);align-self:s
  #filter{width:auto;flex:1;min-width:0}
  #count{font-size:14px}
 }
-article img{height:auto}button,select,summary{touch-action:manipulation}#shareLink{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;color:#a6eae9;background:#213047;border-radius:8px;font-size:15px;text-decoration:none}
-#shareLink:hover{text-decoration:underline}
-#shareResult{font-size:14px;color:#a6eae9}
-@media(min-width:601px){#shareLink{margin-left:auto}}
-@media print{#shareLink,#shareResult{display:none}}
-</style>
+article img{height:auto}button,select,summary{touch-action:manipulation}</style>
 <h1 class="setLogo"><img alt="Scarlet &amp; Violet — Temporal Forces" src="temporal-forces.png"></h1>
 <header>
 <select id="order" aria-label="Řazení"><option>Tematické dvojstrany</option><option>Podle čísla</option><option>Moje pořadí</option><option>Dvojice</option><option>Zrcadlové dvojstrany</option><option>Hybrid II · Gastly</option><option>Hybrid I · Dvojice</option><option>Porovnat hybridy</option><option selected>Hybrid III · Souvislosti</option><option>Podle barev</option></select>
 
-<a id="shareLink" href="https://maarsin.github.io/temporal-forces/">Kopírovat odkaz</a>
-<span id="shareResult" role="status"></span></header>
+</header>
 <p>72 karet • Special Art (32) → Pokémon ex (27) → ACE SPEC (7) → Hyper Rare (6)</p><main></main>
 <footer><details id="layoutHelp"><summary>O rozložení</summary><p id="note"></p></details>
 <details><summary>O cenách a zlatých rámečcích</summary><p id="cmInfo"></p><p>Zlatý rámeček označuje osm nejdražších karet z celé sbírky podle CM Low. Při shodné ceně rozhoduje nižší číslo karty. Tato kopie obsahuje ceny z doby exportu. Minimum zahrnuje všechny jazyky a stavy. Logo v detailu otevírá nabídky EN / NM+, jejichž ceny se mohou lišit.</p></details><p>Neoficiální sběratelské album · <a href="https://tcg.pokemon.com/en-us/galleries/temporal-forces/" rel="noopener" target="_blank">Galerie Pokémon TCG</a></p></footer>
@@ -243,20 +237,6 @@ function bindCopy(button,id){
 }
 let noticeTimer
 const byId=id=>document.getElementById(id)
-let shareTimer
-byId('shareLink').onclick=async event=>{
- if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
- event.preventDefault()
- const url=event.currentTarget.href
- try{
-  await navigator.clipboard.writeText(url)
-  byId('shareResult').textContent='Zkopírováno ✓'
-  clearTimeout(shareTimer)
-  shareTimer=setTimeout(()=>byId('shareResult').textContent='',2500)
- }catch{
-  window.prompt('Zkopíruj odkaz na album',url)
- }
-}
 async function copyText(value){
  const manual=byId('manual'),msg=byId('message')
  clearTimeout(noticeTimer)
