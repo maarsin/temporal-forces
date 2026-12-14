@@ -157,8 +157,8 @@ article img{height:auto}button,select,summary{touch-action:manipulation}
 @media screen{
  #detail{
   --inset:clamp(10px,1.3vw,15px);
-  --controls:139px;
-  zoom:1;padding:var(--inset);
+  --controls:147px;
+  zoom:1;padding:var(--inset);padding-bottom:calc(var(--inset) + 8px);
   max-width:94vw;max-height:96dvh;
   width:clamp(260px,calc((96dvh - var(--controls))*330/460 + 2*var(--inset) + 2px),510px)
  }
@@ -169,10 +169,10 @@ article img{height:auto}button,select,summary{touch-action:manipulation}
  #detail #market img{width:152px;height:36px}
  #detail #market,#detail #own{min-height:36px;height:auto}
  #detail #own{width:auto;padding:8px}
- #detail:has(#own){--controls:183px}
+ #detail:has(#own){--controls:191px}
 }
 @media screen and (orientation:landscape) and (max-height:530px){
- #detail[open]{display:grid;grid-template-columns:1fr min(40vw,calc((96dvh - 34px)*330/460));width:min(94vw,650px);gap:10px 16px;grid-template-rows:1fr 1fr}
+ #detail[open]{display:grid;grid-template-columns:1fr min(40vw,calc((96dvh - 42px)*330/460));width:min(94vw,650px);gap:10px 16px;grid-template-rows:1fr 1fr}
  #detail #large{grid-column:2;grid-row:1/3;align-self:center}
  #detail #tools{align-self:end;position:static}
  #detail #purchase{align-self:start;margin:0}
